@@ -144,12 +144,80 @@ public static void main(String[] args) {
             	
             	Collections.sort(list);  //sorting according to car price , sorting rule written in car class
 
-                for (Car car : list) {
+            	//Traditional Approach: 	1. print all car information 
 
-                    car.show();
+            	
+//                for (Car car : list) {
+//
+//                    car.show();
+//
+//                    System.out.println();
+//                }
+            	
+            	// using Stream API
+            	
+            	list.stream().forEach(Car-> {
+            		Car.show();
+            		System.out.println();
+            	});
+            	
+            	
+            	// Traditional Approach:  	2. print total price of cars 
 
-                    System.out.println();
-                }
+            	
+//            	double totalPrice=0;
+//            	
+//            	for(Car car:list) {
+//            		totalPrice=totalPrice+car.getPrice();
+//            	}
+//            	
+//            	System.out.println("Total Price of  ALL Car is:"+totalPrice);
+            	
+            	//Using Stream API
+            	double totalprice = list.stream().mapToDouble(Car-> Car.getPrice()).sum();
+            	System.out.println("Total Price of  ALL Car is:"+totalprice);
+            	
+            	// Traditional Approach : 	3. print count of cars 
+
+            	
+//            	int count =0;
+//            	
+//            	for(Car car:list) {
+//            		count++;
+//            	}
+//            	
+//            	System.out.println("Total Number of Cars Are:" + count);
+            	
+            	//Stream API
+            	
+            	long count = list.stream().count();
+            	
+            	System.out.println("Total Number of Cars Are:" + count);
+            	
+            	//Traditional Approach : 4. print average price of cars 
+            	
+//            	double tt=0;
+//            	int countt=0;
+//            	
+//            	for(Car car:list) {
+//            		tt=tt+car.getPrice();
+//            		countt++;
+//            	}
+//            	
+//            	if(count>0) {
+//            		double avgprice=tt/count;
+//            		System.out.println("Avg price of cars are:" + avgprice);
+//            	
+//            	}
+//            	else {
+//            		System.out.println("No cars avaulable");
+//            	}
+            	
+            	double avg=list.stream().mapToDouble(car-> car.getPrice()).average().orElse(0.0);
+            	
+            	System.out.println("Avg price of cars are:" + avg);
+            	
+            	
             }
 
             break;
